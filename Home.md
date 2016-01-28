@@ -1,5 +1,5 @@
 Debugging machine-generated parsers is a non-trivial task. Tools like YACC and BISON provide error messaging either at the most general level or in terms of the underlying parser implementation. For instance, BISON provides error messaging in terms of the underlying automata, and state and token stacks of the underlying LALR parser. A user needs to be familiar not only with the grammar specification, but also bottom up parsing.
  
-**Stepwise Interactive Debugger Bison** is a step-through debugger that allows a user to debug a Bison specification at the grammar level. The ultimate goal of this project is to simplify the parser-generation process for programmers who are not well-versed with the underlying implementation.
+**Stepwise Interactive Debugger for Bison** is a step-through debugger that allows a user to debug a Bison specification at the grammar level. The ultimate goal of this project is to simplify the parser-generation process for programmers who are not well-versed with the underlying implementation.
 
 sidBison is built on top of Satya Kiran Popuri's [iBison](www.cs.uic.edu/~spopuri/ibison.html) interactive debugging mechanism.
