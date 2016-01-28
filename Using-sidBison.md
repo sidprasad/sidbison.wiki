@@ -23,4 +23,4 @@ sidBison can now be run with the bison specification and lexer shared object as 
 4. `br` : Allows the user to break when a particular token is encountered.
 5. `step`: Steps to the next step taken by the parser
 6. `rulepos`: Identifies the position of the `.` in the rule being parsed. 
-7. 'test <filename>`: Accepts the file to be debugged.
+7. `test <filename>`: Accepts the file to be debugged.
