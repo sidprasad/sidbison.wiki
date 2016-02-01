@@ -1,3 +1,5 @@
+The sidBison instruction set is designed to reinforce the abstraction barrier between a Bison specification and the underlying parser implementation.
+
 1. `crule`: Returns the current rule being parsed in the bison specification.
 2. `steprule` : Steps to the next rule in the iBison specification
 3. `str`: Helps identify the current position in the entire parsing process.
