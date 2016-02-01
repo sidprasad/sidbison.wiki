@@ -5,3 +5,4 @@
 5. `step`: Steps to the next step taken by the parser
 6. `rulepos`: Identifies the position of the `.` in the rule being parsed. 
 7. `test <filename>`: Accepts the file to be debugged.
+8. `quit`: End the sidBison program
