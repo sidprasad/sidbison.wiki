@@ -157,6 +157,6 @@ The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the 
     gcc -c -fPIC lex.yy.c
     gcc -shared -o lex.so lex.yy.o
 
-`pcf.y` and `lex.so` can now be used as arguments to `sidBison`, where `test` can be called on any example in the `pcftest/input` directory.
+`pcf.y` and `lex.so` can now be used as arguments to `sidBison`, where `test` can be called on any example in the `pcfexample/input` directory.
 
 
