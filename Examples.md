@@ -148,11 +148,6 @@ The provided grammar spec (`pcf.y`) for PCF looks like this:
 	}
 
 
-The provided input file `pcftest` looks like this:
-
-    fix (fn f: nat -> nat.fn x : nat. if zero(x) then succ(0) else pred (x))
-
-
 ### Compiling
 
 The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the iBison src directory.
@@ -162,6 +157,6 @@ The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the 
     gcc -c -fPIC lex.yy.c
     gcc -shared -o lex.so lex.yy.o
 
-`pcf.y` and `lex.so` can now be used as arguments to `sidBison`, where `test` can be called on `pcftest`.
+`pcf.y` and `lex.so` can now be used as arguments to `sidBison`, where `test` can be called on any example in the `pcftest/input` directory.
 
 
