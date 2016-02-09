@@ -19,7 +19,7 @@ The `rulepos` rule returns possible current positions in the parsing process. It
 
 ### str
 
-The `str` command returns the current position in the overall parsing process. This is achieved by displaying the contents of the iBison token stack.
+The `str` command returns the current position in the overall parsing process. It is implemented by displaying the contents of the iBison token stack.
 
 ### ctkn
 
@@ -27,4 +27,4 @@ The `ctkn` command displays the token the parser is currently dealing with. It i
 
 ### br
 
-The `br` command allows the user to break when a particular token is encountered. This functionality is provided by stepping till the `ctkn` is the token provided.
+The `br` command allows the user to break when a particular token is encountered. Its functionality is provided by stepping till the `ctkn` is the token provided.
