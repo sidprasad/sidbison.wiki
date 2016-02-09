@@ -2,6 +2,7 @@
 | Example |
 |---------|
 |[Programming Computable Functions](#PCF)|
+|[Lambda Calculus](#Lambda)|
 
 
 ## Programming Computable Functions <a name="PCF"> </a>
@@ -54,6 +55,7 @@ The example flex specification for PCF (`pcf.l`) looks like this:
 
 `pcf.tab.h` is included and is generated using the `ibison -d` option.
 
+-----------------------------------------------------------------------------
 
 The provided grammar spec (`pcf.y`) for PCF looks like this:
 
@@ -150,10 +152,11 @@ The provided grammar spec (`pcf.y`) for PCF looks like this:
 	fprintf(stderr, "Syntax error: %s\n", s);
 	}
 
+--------------------------------------------------------------------------------------
 
 ### Compiling
 
-The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the iBison src directory.
+The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the iBison `src` directory.
  
     ibison -d pcf.y
     flex pcf.l
@@ -162,4 +165,103 @@ The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the 
 
 `pcf.y` and `lex.so` can now be used as arguments to `sidBison`, where `test` can be called on any example in the `pcfexample/input` directory.
 
+--------------------------------------------------------------------------------------------
 
+## Lambda Calculus <a name="Lambda"> </a>
+
+> Lambda calculus (also written as λ-calculus) is a formal system in mathematical logic for expressing computation based
+> on function abstraction and application using variable binding and substitution. It was first introduced by
+> mathematician Alonzo Church in the 1930s as part of an investigation into the foundations of mathematics.[Wikipedia](https://en.wikipedia.org/wiki/Lambda_calculus)
+
+
+### Specification
+
+The example flex specification for the lambda calculus (`lambdacalc.l`) looks like this:
+	%{
+	# include "lambdacalc.tab.h"
+	# undef yywrap
+	# define yywrap() 1
+
+	%}
+
+	%option noyywrap
+
+	blank [ \t]
+	word [a-zA-Z][a-zA-Z0-9]*
+	int [0-9]+
+
+
+	%%
+	{blank}+
+	[\n]+
+	{int}       return CONSTANT;
+	{word}      return IDENT;
+	\.          return DOT;
+	\\          return LAMBDA;
+	\(          return LPAREN;
+	\)          return RPAREN;
+	.           {fprintf(stderr, "Invalid token!\n");}
+
+	%%
+
+
+`lambdacalc.tab.h` is included and is generated using the `ibison -d` option.
+
+-----------------------------------------------------------------------------
+
+The provided grammar spec (`lambdacalc.y`) for PCF looks like this:
+
+	%{
+	/* Untyped lambda calculus */
+	void yyerror(const char *s);
+
+	%}
+
+	%token  IDENT
+	%token  CONSTANT
+	%token  LPAREN
+	%token  RPAREN
+	%token  LAMBDA
+	%token  DOT
+
+	%%
+
+	exp : var
+		| func
+		| app
+		| CONSTANT
+
+	func : LAMBDA var DOT scope
+
+	app : LPAREN funcexp argexp  RPAREN
+
+	scope : exp
+
+	funcexp : exp
+
+	argexp : exp
+
+	var : IDENT
+
+
+	;
+
+	%%
+	void
+	yyerror(const char *s)
+	{
+		fprintf(stderr, "Syntax error: %s\n", s);
+	}
+
+--------------------------------------------------------------------------------------
+
+### Compiling
+
+The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the iBison `src` directory.
+ 
+    ibison -d lambdacalc.y
+    flex lambdacalc.l
+    gcc -c -fPIC lex.yy.c
+    gcc -shared -o lex.so lex.yy.o
+
+`lambdacalc.y` and `lex.so` can now be used as arguments to `sidBison`, where `test` can be called on any example in the `lambdacalcexample/input` directory.
