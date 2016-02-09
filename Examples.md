@@ -177,6 +177,7 @@ The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the 
 ### Specification
 
 The example flex specification for the lambda calculus (`lambdacalc.l`) looks like this:
+
 	%{
 	# include "lambdacalc.tab.h"
 	# undef yywrap
