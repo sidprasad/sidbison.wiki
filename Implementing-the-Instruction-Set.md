@@ -10,8 +10,7 @@ sidBison implementation tackles this problem by utilizing multiple-passes. A sec
 
 ### steprule
 
-The `steprule` command takes the user to the next rule encountered by the parser. This allows the user to step from non-terminal to non-terminal in the parsing process. This presents a stepwise debugging abstraction in terms of the user-provided grammar specification. This is implemented by stepping through iBison state changes till a *reduce* action is
-executed.
+The `steprule` command takes the user to the next rule encountered by the parser. It allows the user to step from non-terminal to non-terminal in the parsing process, presenting a step-wise debugging abstraction in terms of the user-provided grammar specification. The command is implemented by stepping through iBison state changes till a *reduce* action is executed.
 
 
 ### rulepos
