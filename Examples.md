@@ -1,7 +1,10 @@
 
+| Example |
+|---------|
+|[Programming Computable Functions](#PCF)|
 
 
-## Programming Computable Functions <a name="Flywheel"> </a>
+## Programming Computable Functions <a name="PCF"> </a>
 
 PCF is a simple typed functional language proposed by Dana Scott in 1969. A lexer and parser for PCF are presented in the `pcfexample` directory. This allows for simple PCF programs to be debugged in `sidBison`.
 
