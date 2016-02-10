@@ -156,7 +156,7 @@ The provided grammar spec (`pcf.y`) for PCF looks like this:
 
 ### Compiling
 
-The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the iBison `src` directory.
+The code can be compiled as follows. Make sure `BISON_PKGDATADIR` points to the iBison `data` directory.
  
     ibison -d pcf.y
     flex pcf.l
