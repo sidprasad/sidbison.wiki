@@ -1,1 +1,1 @@
-Siddhartha Prasad 2016
+Stepwise Interactive Debugger for Bison _2016_
